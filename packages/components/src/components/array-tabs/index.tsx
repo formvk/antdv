@@ -4,7 +4,8 @@ import { Badge, Tabs } from 'antdv-next'
 import type { TabsProps } from 'antdv-next'
 import { computed, defineComponent, ref } from 'vue'
 
-import { cls, usePrefixCls } from '../../shared'
+import { cls, getArrayItemSchema, usePrefixCls } from '../../shared'
+import type { ArrayItemSchemaMode } from '../../shared'
 import { useStyle } from './style'
 
 const FeedbackBadge = defineComponent({
@@ -31,11 +32,15 @@ const FeedbackBadge = defineComponent({
   },
 })
 
-export const ArrayTabs = defineComponent<TabsProps & { prefixCls?: string }>({
+export const ArrayTabs = defineComponent<TabsProps & { prefixCls?: string; itemSchemaMode?: ArrayItemSchemaMode }>({
   name: 'ArrayTabs',
   inheritAttrs: false,
   props: {
     prefixCls: String,
+    itemSchemaMode: {
+      type: String as () => ArrayItemSchemaMode,
+      default: 'first',
+    },
   },
   setup(props, { attrs }) {
     const field = useField<ArrayField>()
@@ -64,7 +69,7 @@ export const ArrayTabs = defineComponent<TabsProps & { prefixCls?: string }>({
     const onEdit = (targetKey: any, action: 'add' | 'remove') => {
       const currentField = field.value as ArrayField
       if (!currentField) return
-      const itemSchema = Array.isArray(schema.value?.items) ? schema.value?.items[0] : schema.value?.items
+      const itemSchema = getArrayItemSchema(schema.value?.items, dataSource.value.length, props.itemSchemaMode)
       const defaultValue = itemSchema?.type === 'object' ? {} : null
       if (action === 'add') {
         const id = dataSource.value.length
@@ -86,9 +91,7 @@ export const ArrayTabs = defineComponent<TabsProps & { prefixCls?: string }>({
 
     const items = computed(() =>
       dataSource.value.map((_, index) => {
-        const itemSchema = Array.isArray(schema.value?.items)
-          ? schema.value.items[index] || schema.value.items[0]
-          : schema.value?.items
+        const itemSchema = getArrayItemSchema(schema.value?.items, index, props.itemSchemaMode)
         return {
           key: getKey(index),
           label: <FeedbackBadge index={index} />,

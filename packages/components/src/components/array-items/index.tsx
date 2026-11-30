@@ -2,9 +2,10 @@ import type { ArrayField } from '@formvk/core'
 import type { Schema } from '@formvk/schema'
 import { RecursionField, useField, useFieldSchema } from '@formvk/vue'
 import { defineComponent, computed } from 'vue'
-import type { HTMLAttributes } from 'vue'
+import type { HTMLAttributes, PropType } from 'vue'
 
-import { isComponentOf, SortableContainer, usePrefixCls } from '../../shared'
+import { isComponentOf, getArrayItemSchema, SortableContainer, usePrefixCls } from '../../shared'
+import type { ArrayItemSchemaMode } from '../../shared'
 import { cls } from '../../shared'
 import { ArrayBase, ArrayBaseItem } from '../array-base'
 import { useStyle } from './style'
@@ -25,8 +26,21 @@ const useAddition = () => {
   )
 }
 
-export const ArrayItems = defineComponent<HTMLAttributes>(
-  (_, { attrs }) => {
+export interface IArrayItemsProps extends HTMLAttributes {
+  /** items 为数组时的取值模式，first 固定取第一项，loop 按行索引循环 */
+  itemSchemaMode?: ArrayItemSchemaMode
+}
+
+export const ArrayItems = defineComponent<IArrayItemsProps>({
+  name: 'ArrayItems',
+  inheritAttrs: false,
+  props: {
+    itemSchemaMode: {
+      type: String as PropType<ArrayItemSchemaMode>,
+      default: 'first',
+    },
+  },
+  setup(props, { attrs }) {
     const field = useField<ArrayField>()
     const schema = useFieldSchema()
     const prefixCls = usePrefixCls('array-items')
@@ -50,9 +64,7 @@ export const ArrayItems = defineComponent<HTMLAttributes>(
               }}
             >
               {dataSource.map((_item, index) => {
-                const items = Array.isArray(currentSchema.items)
-                  ? currentSchema.items[index] || currentSchema.items[0]
-                  : currentSchema.items
+                const items = getArrayItemSchema(currentSchema.items, index, props.itemSchemaMode)
                 return (
                   // 数组项 key 由字段的 recordKey 解析，未配置时回退到索引
                   <ArrayBaseItem
@@ -75,8 +87,7 @@ export const ArrayItems = defineComponent<HTMLAttributes>(
       )
     }
   },
-  { name: 'ArrayItems', inheritAttrs: false }
-)
+})
 
 export const ArrayItemsItem = defineComponent<HTMLAttributes & { type?: 'card' | 'divide' }>({
   name: 'ArrayItemsItem',

@@ -41,9 +41,22 @@ const schema = createSchema({
 })
 ```
 
+## items 为数组时的取值模式
+
+当数组 Schema 的 `items` 是数组（元组）时，通过 `itemSchemaMode` 控制每一行使用哪个 item schema：
+
+- `first`（默认）：所有行固定使用第一项 schema，保证每行结构一致
+- `loop`：按 `index % items.length` 循环，形成 0、1、0、1 的交替结构
+
+<demo vue="../demos/array-items-schema-mode.vue" title="itemSchemaMode：first 与 loop" description="对比固定取第一项与按行循环取 schema 的差异" />
+
 ## 属性
 
-本组件无独立扩展属性，通用数组属性（`disabled` / `onAdd` / `onCopy` / `onRemove` / `onMoveUp` / `onMoveDown`）见 [ArrayBase](/components/array-base#数组属性)；数组项 key 由数组 Schema 的 `recordKey` 控制，见 [ArrayBase](/components/array-base#数组项稳定键-recordkey)。
+| 属性 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `itemSchemaMode` | `'first' \| 'loop'` | `'first'` | `items` 为数组时的取值模式 |
+
+通用数组属性（`disabled` / `onAdd` / `onCopy` / `onRemove` / `onMoveUp` / `onMoveDown`）见 [ArrayBase](/components/array-base#数组属性)；数组项 key 由数组 Schema 的 `recordKey` 控制，见 [ArrayBase](/components/array-base#数组项稳定键-recordkey)。
 
 ## 拖拽排序
 

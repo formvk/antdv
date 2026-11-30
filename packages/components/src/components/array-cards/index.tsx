@@ -5,7 +5,8 @@ import { Card, Empty } from 'antdv-next'
 import { computed, defineComponent } from 'vue'
 import type { PropType, VNodeChild } from 'vue'
 
-import { cls, isComponentOf, usePrefixCls } from '../../shared'
+import { cls, isComponentOf, getArrayItemSchema, usePrefixCls } from '../../shared'
+import type { ArrayItemSchemaMode } from '../../shared'
 import { ArrayBase, ArrayBaseItem } from '../array-base'
 import { useStyle } from './style'
 
@@ -49,6 +50,10 @@ export const ArrayCards = defineComponent({
   props: {
     title: { type: null as unknown as PropType<VNodeChild>, default: undefined },
     extra: { type: null as unknown as PropType<VNodeChild>, default: undefined },
+    itemSchemaMode: {
+      type: String as PropType<ArrayItemSchemaMode>,
+      default: 'first',
+    },
   },
   setup(props, { attrs, slots }) {
     const field = useField<ArrayField>()
@@ -69,7 +74,7 @@ export const ArrayCards = defineComponent({
       const currentField = field.value as ArrayField
       const header = (
         <span>
-          {items && !empty ? (
+          {items?.properties && !empty ? (
             <RecursionField
               schema={items}
               name={index}
@@ -82,7 +87,7 @@ export const ArrayCards = defineComponent({
       )
       const extra = (
         <span>
-          {items && !empty ? (
+          {items?.properties && !empty ? (
             <RecursionField
               schema={items}
               name={index}
@@ -127,9 +132,7 @@ export const ArrayCards = defineComponent({
             </Card>
           ) : null}
           {dataSource.map((_, index) => {
-            const items = Array.isArray(currentSchema.items)
-              ? currentSchema.items[index] || currentSchema.items[0]
-              : currentSchema.items
+            const items = getArrayItemSchema(currentSchema.items, index, props.itemSchemaMode)
             // 数组项 key 由字段的 recordKey 解析，未配置时回退到索引
             return (
               <ArrayBaseItem

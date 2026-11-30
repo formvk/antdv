@@ -17,6 +17,7 @@
 | --- | --- | --- | --- |
 | `defaultOpenPanelCount` | `number` | `5` | 初始化时默认展开的面板数量，按数组项 key 计算 |
 | `accordion` | `boolean` | `false` | 是否手风琴模式；开启后 `modelValue` 为单个面板 key |
+| `itemSchemaMode` | `'first' \| 'loop'` | `first` | `items` 为数组时的取值模式，见 [ArrayItems](/components/array-items) |
 
 `Collapse` 的其余属性（不含 `modelValue` / `accordion`）会透传给内部的 `Collapse`。数组项 key 由数组 Schema 的 `recordKey` 控制，见 [ArrayBase](/components/array-base#数组项稳定键-recordkey)。
 

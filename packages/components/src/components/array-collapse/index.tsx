@@ -6,7 +6,8 @@ import { Badge, Card, Collapse, Empty } from 'antdv-next'
 import type { CollapseProps } from 'antdv-next'
 import { computed, defineComponent, ref, watch } from 'vue'
 
-import { cls, isComponentOf, usePrefixCls } from '../../shared'
+import { cls, isComponentOf, getArrayItemSchema, usePrefixCls } from '../../shared'
+import type { ArrayItemSchemaMode } from '../../shared'
 import { ArrayBase, ArrayBaseItem } from '../array-base'
 import { useStyle } from './style'
 
@@ -15,6 +16,8 @@ export interface IArrayCollapseProps {
   defaultOpenPanelCount?: number
   accordion?: boolean
   prefixCls?: string
+  /** items 为数组时的取值模式，first 固定取第一项，loop 按行索引循环 */
+  itemSchemaMode?: ArrayItemSchemaMode
 }
 
 const isAdditionComponent = (schema: Schema) => {
@@ -65,6 +68,10 @@ export const ArrayCollapse = defineComponent<Omit<CollapseProps, 'activeKey'> & 
     defaultOpenPanelCount: { type: Number, default: 5 },
     accordion: Boolean,
     prefixCls: String,
+    itemSchemaMode: {
+      type: String as () => ArrayItemSchemaMode,
+      default: 'first',
+    },
   },
   setup(props, { attrs }) {
     const field = useField<ArrayField>()
@@ -105,12 +112,14 @@ export const ArrayCollapse = defineComponent<Omit<CollapseProps, 'activeKey'> & 
       })
       return (
         <ArrayBaseItem index={index} record={() => currentField.value?.[index]}>
-          <RecursionField
-            schema={items}
-            name={index}
-            filterProperties={(propertySchema: Schema) => isIndexComponent(propertySchema)}
-            onlyRenderProperties
-          />
+          {items.properties ? (
+            <RecursionField
+              schema={items}
+              name={index}
+              filterProperties={(propertySchema: Schema) => isIndexComponent(propertySchema)}
+              onlyRenderProperties
+            />
+          ) : null}
           {errors.length ? (
             <Badge count={errors.length}>
               <span>{headerText}</span>
@@ -129,9 +138,7 @@ export const ArrayCollapse = defineComponent<Omit<CollapseProps, 'activeKey'> & 
       const dataSource = Array.isArray(currentField.value) ? currentField.value : []
       return dataSource
         .map((item, index) => {
-          const itemSchema = Array.isArray(currentSchema.items)
-            ? currentSchema.items[index] || currentSchema.items[0]
-            : currentSchema.items
+          const itemSchema = getArrayItemSchema(currentSchema.items, index, props.itemSchemaMode)
           if (!itemSchema) return null
           const panelProps = currentField.query(`${currentField.address}.${index}`).get('componentProps')
           const panelSchemaProps = itemSchema.componentProps ?? {}

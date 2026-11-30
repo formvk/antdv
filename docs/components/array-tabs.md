@@ -16,6 +16,7 @@
 | 属性 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
 | `type` | `'card' \| 'border-card'` | `'card'` | 标签页类型；组件固定开启 `editable`，新增 / 关闭按钮由 `Tabs` 的 `editable` 提供 |
+| `itemSchemaMode` | `'first' \| 'loop'` | `'first'` | `items` 为数组时的取值模式，见 [ArrayItems](/components/array-items) |
 
 `Tabs` 的其余属性（如 `tab-position`、`stretch`、`closable`）通过 attrs 透传；`modelValue` 由组件内部维护，无需传入。数组项 key 由数组 Schema 的 `recordKey` 控制，见 [ArrayBase](/components/array-base#数组项稳定键-recordkey)。
 

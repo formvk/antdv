@@ -15,6 +15,7 @@
 | --- | --- | --- |
 | `title` | `VNodeChild` | 卡片标题，缺省时取字段 `title`；也可使用同名 `title` 插槽 |
 | `extra` | `VNodeChild` | 卡片右上角追加内容，与操作组件组合渲染；也可使用同名 `extra` 插槽 |
+| `itemSchemaMode` | `'first' \| 'loop'` | `items` 为数组时的取值模式，见 [ArrayItems](/components/array-items) |
 
 每张卡片固定使用 `Card` 的 `shadow="never"` 外观，其余 `Card` 属性不会透传；需要调整样式时可通过 `class` 覆盖。数组为空时渲染一张带 `Empty` 空状态的卡片。
 
