@@ -88,5 +88,5 @@ Ant Design Vue Next 参考：[FormItem](https://antdv-next.com/components/form)�
 
 ## 注意事项
 
-- `getPopupContainer` 用于指定 Tooltip 的挂载节点；未传入时跟随 antd 默认的 body 挂载。
-- `feedbackLayout="popover"` 的提示由 `Tooltip` 渲染，`feedbackText` 为空时不会展示浮层。
+- `getPopupContainer` 用于指定提示浮层的挂载节点；未传入时跟随 antd 默认的 body 挂载。
+- `feedbackLayout="popover"` 的提示由 `Popover` 渲染，`feedbackText` 为空时不会展示浮层。

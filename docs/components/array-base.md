@@ -94,11 +94,11 @@ f.Copy({
 
 按钮文案默认取 `title`，也可以通过默认插槽自定义；`Button` 的其余属性同样可以透传。
 
-其余操作组件（`Remove` / `Copy` / `MoveUp` / `MoveDown`）同样支持 `title`、`icon`、`disabled`，渲染为 `Button` 的文本小按钮，其余属性透传给 `Button`。
+其余操作组件（`Remove` / `Copy` / `MoveUp` / `MoveDown`）同样支持 `title`、`icon`、`disabled`，渲染为 `Button` 的文本按钮，其余属性透传给 `Button`。
 
 ## 拖拽排序
 
-`SortHandle` 渲染的按钮带有 `ant-formvk-array-base-sort-handle` 类名。`ArrayItems` 与 `ArrayTable` 内部基于 SortableJS 监听该类名作为拖拽手柄，在数组项 schema 中声明 `SortHandle` 即可启用排序；未声明时不可拖拽。
+`SortHandle` 渲染的图标带有 `ant-formvk-array-base-sort-handle` 类名。`ArrayItems` 与 `ArrayTable` 内部基于 SortableJS 监听该类名作为拖拽手柄，在数组项 schema 中声明 `SortHandle` 即可启用排序；未声明时不可拖拽。
 
 ## 自定义数组组件
 

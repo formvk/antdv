@@ -1,19 +1,16 @@
 import { genStyleHook } from '../../shared'
 
 export const useStyle = genStyleHook('PreviewText', token => {
-  const { componentCls, colorText, colorTextPlaceholder, controlHeight } = token
+  const { componentCls, antCls, fontSize, fontWeightStrong } = token
 
   return {
     [componentCls]: {
-      display: 'inline-flex',
-      alignItems: 'center',
-      minHeight: controlHeight,
-      color: colorText,
-      wordBreak: 'break-all',
-    },
+      fontSize,
+      fontWeight: fontWeightStrong,
 
-    [`${componentCls}-placeholder`]: {
-      color: colorTextPlaceholder,
+      [`${antCls}-tag:last-child`]: {
+        marginInlineEnd: 0,
+      },
     },
   }
 })

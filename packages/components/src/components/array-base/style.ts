@@ -1,25 +1,56 @@
 import { genStyleHook } from '../../shared'
 
 export const useStyle = genStyleHook('ArrayBase', token => {
-  const { componentCls, colorTextDescription, colorPrimary } = token
-
+  const { componentCls, colorText, fontSizeLG, colorPrimaryText, colorTextDisabled } = token
   return {
-    [`${componentCls}-sort-handle`]: {
-      cursor: 'move',
-      color: colorTextDescription,
+    [componentCls]: {
+      '&-remove, &-copy': {
+        transition: 'all 0.25s ease-in-out',
+        color: colorText,
+        fontSize: fontSizeLG,
 
-      '&:hover': {
-        color: colorPrimary,
+        ':hover': {
+          color: colorPrimaryText,
+        },
+
+        '&-disabled': {
+          color: colorTextDisabled,
+          cursor: 'not-allowed !important',
+
+          '&:hover': {
+            color: colorTextDisabled,
+          },
+        },
       },
-    },
 
-    [`${componentCls}-index`]: {
-      marginRight: 4,
-      color: colorTextDescription,
-    },
+      '&-sort-handle': {
+        cursor: 'move',
+        color: '#888 !important',
+      },
 
-    [`${componentCls}-remove, ${componentCls}-copy, ${componentCls}-move-up, ${componentCls}-move-down`]: {
-      padding: '0 4px',
+      '&-addition': {
+        transition: 'all 0.25s ease-in-out',
+      },
+
+      '&-move-down, &-move-up': {
+        transition: 'all 0.25s ease-in-out',
+        color: colorText,
+        fontSize: fontSizeLG,
+        marginInlineStart: 6,
+
+        ':hover': {
+          color: colorPrimaryText,
+        },
+
+        '&-disabled': {
+          color: colorTextDisabled,
+          cursor: 'not-allowed !important',
+
+          '&:hover': {
+            color: colorTextDisabled,
+          },
+        },
+      },
     },
   }
 })

@@ -1,11 +1,4 @@
-import {
-  ArrowDownOutlined,
-  ArrowUpOutlined,
-  CopyOutlined,
-  DeleteOutlined,
-  HolderOutlined,
-  PlusOutlined,
-} from '@antdv-next/icons'
+import { CopyOutlined, DeleteOutlined, DownOutlined, MenuOutlined, PlusOutlined, UpOutlined } from '@antdv-next/icons'
 import type { ArrayField } from '@formvk/core'
 import type { Schema } from '@formvk/schema'
 import { clone, isStr, isUndef, isValid } from '@formvk/shared'
@@ -134,11 +127,8 @@ export const SortHandle = defineComponent<ButtonProps>(
       if (!array) return null
       if (array.field?.pattern !== 'editable') return null
       return (
-        <Button
-          {...attrs}
-          type="text"
-          size="small"
-          icon={<HolderOutlined />}
+        <MenuOutlined
+          {...(attrs as any)}
           class={cls(`${prefixCls}-sort-handle`, hashId.value, attrs.class as string)}
         />
       )
@@ -195,6 +185,8 @@ export const Addition = defineComponent<IArrayAdditionProps>({
       if (array.field?.pattern !== 'editable' && array.field?.pattern !== 'disabled') return null
       return (
         <Button
+          type="dashed"
+          block
           {...attrs}
           disabled={self.value?.disabled}
           class={cls(`${prefixCls}-addition`, hashId.value, attrs.class as string)}
@@ -249,9 +241,19 @@ export const Copy = defineComponent<IArrayCopyProps>({
         <Button
           {...attrs}
           type="text"
-          size="small"
+          style={{
+            padding: '0 0 0 6px',
+            width: 'auto',
+            height: 'auto',
+            ...(attrs.style as any),
+          }}
           disabled={self.value?.disabled}
-          class={cls(`${prefixCls}-copy`, hashId.value, attrs.class as string)}
+          class={cls(
+            `${prefixCls}-copy`,
+            hashId.value,
+            self.value?.disabled ? `${prefixCls}-copy-disabled` : '',
+            attrs.class as string
+          )}
           icon={isUndef(attrs.icon) ? <CopyOutlined /> : (attrs.icon as any)}
           onClick={handleClick}
         >
@@ -293,9 +295,19 @@ export const Remove = defineComponent<IArrayActionProps>({
         <Button
           {...attrs}
           type="text"
-          size="small"
+          style={{
+            padding: '0 0 0 6px',
+            width: 'auto',
+            height: 'auto',
+            ...(attrs.style as any),
+          }}
           disabled={self.value?.disabled}
-          class={cls(`${prefixCls}-remove`, hashId.value, attrs.class as string)}
+          class={cls(
+            `${prefixCls}-remove`,
+            hashId.value,
+            self.value?.disabled ? `${prefixCls}-remove-disabled` : '',
+            attrs.class as string
+          )}
           icon={isUndef(attrs.icon) ? <DeleteOutlined /> : (attrs.icon as any)}
           onClick={handleClick}
         >
@@ -337,10 +349,20 @@ export const MoveDown = defineComponent<IArrayActionProps>({
         <Button
           {...attrs}
           type="text"
-          size="small"
+          style={{
+            padding: '0 0 0 6px',
+            width: 'auto',
+            height: 'auto',
+            ...(attrs.style as any),
+          }}
           disabled={self.value?.disabled}
-          class={cls(`${prefixCls}-move-down`, hashId.value, attrs.class as string)}
-          icon={isUndef(attrs.icon) ? <ArrowDownOutlined /> : (attrs.icon as any)}
+          class={cls(
+            `${prefixCls}-move-down`,
+            hashId.value,
+            self.value?.disabled ? `${prefixCls}-move-down-disabled` : '',
+            attrs.class as string
+          )}
+          icon={isUndef(attrs.icon) ? <DownOutlined /> : (attrs.icon as any)}
           onClick={handleClick}
         >
           {slots.default?.() ?? props.title}
@@ -381,10 +403,20 @@ export const MoveUp = defineComponent<IArrayActionProps>({
         <Button
           {...attrs}
           type="text"
-          size="small"
+          style={{
+            padding: '0 0 0 6px',
+            width: 'auto',
+            height: 'auto',
+            ...(attrs.style as any),
+          }}
           disabled={self.value?.disabled}
-          class={cls(`${prefixCls}-move-up`, hashId.value, attrs.class as string)}
-          icon={isUndef(attrs.icon) ? <ArrowUpOutlined /> : (attrs.icon as any)}
+          class={cls(
+            `${prefixCls}-move-up`,
+            hashId.value,
+            self.value?.disabled ? `${prefixCls}-move-up-disabled` : '',
+            attrs.class as string
+          )}
+          icon={isUndef(attrs.icon) ? <UpOutlined /> : (attrs.icon as any)}
           onClick={handleClick}
         >
           {slots.default?.() ?? props.title}

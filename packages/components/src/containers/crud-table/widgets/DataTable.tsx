@@ -5,10 +5,8 @@ import type { TableProps } from 'antdv-next'
 import { computed, defineComponent, onMounted } from 'vue'
 import type { PropType, VNodeChild } from 'vue'
 
-import { TableRenderProvider, usePrefixCls, useTableModel, useTableRenderContext, useTableScope } from '../../../hooks'
-import { cls } from '../../../shared'
+import { TableRenderProvider, useTableModel, useTableRenderContext, useTableScope } from '../../../hooks'
 import type { ColumnRender } from '../../renders/types'
-import { useStyle } from '../style'
 
 type ColumnsType<RecordType = any> = NonNullable<TableProps<RecordType>['columns']>
 
@@ -129,8 +127,6 @@ export const DataTable = defineComponent<DataTableProps>({
     const table = useTableModel<TableModel>()
     const context = useTableRenderContext<TableModel>()
     const expressionScope = useTableScope(props.scope)
-    const prefixCls = usePrefixCls('crud-table')
-    const hashId = useStyle(prefixCls)
 
     onMounted(() => table.onMount())
 
@@ -169,7 +165,7 @@ export const DataTable = defineComponent<DataTableProps>({
             dataSource={table.records}
             columns={columns.value}
             pagination={pagination.value}
-            class={cls((className as string) ?? prefixCls, hashId.value)}
+            class={className as string}
             onChange={(nextPagination: any, filters: any, sorter: any, extra: any) => {
               attrsOnChange?.(nextPagination, filters, sorter, extra)
               table.onSearch({

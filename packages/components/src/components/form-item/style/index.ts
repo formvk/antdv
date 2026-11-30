@@ -1,443 +1,440 @@
-import { Keyframes } from '@antdv-next/cssinjs'
-import type { CSSObject } from '@antdv-next/cssinjs'
-import type { GlobalToken } from 'antdv-next'
-
 import { genStyleHook } from '../../../shared'
-import type { GenerateStyle, TokenWithCommonCls } from '../../../shared'
+import type { GenerateStyle } from '../../../shared'
+import { getAnimationStyle } from './animation'
+import { getGridStyle } from './grid'
+import { genOtherStyle } from './other'
 
-const showHelpIn = new Keyframes('formvkShowHelpIn', {
-  from: {
-    opacity: 0,
-    transform: 'translateY(-5px)',
-  },
-  to: {
-    opacity: 1,
-    transform: 'translateY(0)',
-  },
-})
-
-/** 1–24 栅格：labelCol / wrapperCol，保留 4 位小数 */
-const genGridStyle = (token: TokenWithCommonCls<GlobalToken>): CSSObject => {
-  const { componentCls } = token
-  const grid = Array.from({ length: 24 }, (_, index) => {
-    const span = index + 1
-    return {
-      [`${componentCls}-item-col-${span}`]: {
-        flex: `0 0 ${Number(((span / 24) * 100).toFixed(4))}%`,
-        maxWidth: `${Number(((span / 24) * 100).toFixed(4))}%`,
-      },
-    }
-  })
-  return grid.reduce((buf, item) => Object.assign(buf, item), {} as CSSObject)
-}
-
-const genFormItemStyle: GenerateStyle = token => {
-  const {
-    componentCls,
-    antCls,
-    colorTextHeading,
-    colorTextDescription,
-    colorError,
-    colorWarning,
-    colorSuccess,
-    colorPrimary,
-    colorPrimaryBorderHover,
-    colorBorder,
-    colorSplit,
-    controlOutline,
-    controlOutlineWidth,
-    controlHeight,
-    controlHeightSM,
-    controlHeightLG,
-    fontSize,
-    fontSizeSM,
-    fontSizeLG,
-    lineHeight,
-    marginLG,
-    paddingXS,
-    borderRadius,
-  } = token
-
-  const labelCls = `${componentCls}-label`
-  const controlCls = `${componentCls}-control`
-  const controlContentCls = `${controlCls}-content`
-  const controlComponentCls = `${controlContentCls}-component`
-  const helpCls = `${componentCls}-help`
-  const extraCls = `${componentCls}-extra`
-  const formTextCls = `${componentCls.replace(/-item$/, '')}-form-text`
-
-  const activeStyle = {
-    borderColor: colorPrimary,
-    boxShadow: `0 0 0 ${controlOutlineWidth}px ${controlOutline}`,
-  }
-
+const genSmallStyle: GenerateStyle = token => {
+  const { componentCls, antCls, controlHeightSM, marginLG, fontSizeSM, lineHeightSM } = token
   return {
-    [componentCls]: {
-      ...genGridStyle(token),
-      position: 'relative',
-      display: 'flex',
-      marginBottom: marginLG,
-      fontSize,
+    fontSize: fontSizeSM,
+    lineHeight: controlHeightSM,
+    [`${componentCls}-label`]: {
+      lineHeight: `${controlHeightSM}px`,
+      minHeight: controlHeightSM - 4,
 
-      '&-layout-vertical': {
-        display: 'block',
-
-        [`> ${labelCls}`]: {
-          minHeight: controlHeight,
-          padding: `0 0 ${paddingXS}px`,
-          lineHeight,
-        },
-
-        [`> ${labelCls} ${labelCls}-content`]: {
-          whiteSpace: 'initial',
-          textAlign: 'start',
-        },
+      '> label': {
+        height: controlHeightSM - 2,
       },
+    },
 
-      [labelCls]: {
-        position: 'relative',
-        display: 'flex',
-        flex: '0 0 auto',
-        alignItems: 'center',
-        minHeight: controlHeight,
-        lineHeight: `${controlHeight}px`,
-        color: colorTextHeading,
+    [`${componentCls}-control-content`]: {
+      ' &-component': {
+        minHeight: controlHeightSM - 4,
+        lineHeight: lineHeightSM,
+      },
+    },
 
-        label: {
-          cursor: 'text',
-        },
+    [`${componentCls}-help,
+      ${componentCls}-extra`]: {
+      minHeight: controlHeightSM - 4,
+      lineHeight: `${controlHeightSM - 4}px`,
+    },
 
-        [`&${labelCls}-tooltip`]: {
-          cursor: 'help',
-          '*': {
-            cursor: 'help',
-          },
-          label: {
-            borderBottom: '1px dashed currentColor',
-          },
-        },
+    [`${componentCls}-control-content`]: {
+      minHeight: controlHeightSM - 4,
+    },
 
-        [`${labelCls}-content`]: {
-          overflow: 'hidden',
-          textOverflow: 'ellipsis',
-          whiteSpace: 'nowrap',
+    [`${antCls}-input-affix-wrapper,
+      ${antCls}-input-number,
+      ${antCls}-picker`]: {
+      padding: `0px 11px`,
 
-          label: {
-            whiteSpace: 'nowrap',
-          },
-        },
+      input: {
+        height: controlHeightSM - 4,
+        fontSize: fontSizeSM,
+      },
+    },
 
-        [`${labelCls}-tooltip-icon`]: {
-          display: 'inline-flex',
-          alignItems: 'center',
-          maxHeight: controlHeight,
-          marginInlineStart: 4,
-          color: colorTextDescription,
-          cursor: 'help',
+    [`${antCls}-cascader-picker`]: {
+      height: controlHeightSM - 4,
 
-          span: {
-            display: 'inline-block',
-          },
-        },
+      input: {
+        padding: '0 7px',
+        height: controlHeightSM - 4,
+        fontSize: fontSizeSM,
+      },
+    },
 
-        [`${labelCls}-asterisk`]: {
-          display: 'inline-block',
-          marginInlineEnd: 4,
-          color: colorError,
-          fontFamily: 'SimSun, sans-serif',
-        },
+    [`${antCls}-select-single:not(${antCls}-select-customize-input) ${antCls}-select-selector`]: {
+      padding: `0px 11px`,
+      height: controlHeightSM - 4,
+      fontSize: fontSizeSM,
+      lineHeight: `${controlHeightSM}px`,
 
-        [`${labelCls}-colon`]: {
-          marginInlineStart: 2,
-          marginInlineEnd: 8,
+      [`${antCls}-select-selection-search`]: {
+        height: controlHeightSM,
+        lineHeight: `${controlHeightSM - 4}px`,
+
+        '&-input': {
+          height: controlHeightSM - 4,
+          lineHeight: `${controlHeightSM - 4}px`,
         },
       },
 
-      [`&${componentCls}-label-wrap > ${labelCls} label`]: {
-        whiteSpace: 'pre-line',
-        wordBreak: 'break-all',
+      [`${antCls}-select-selection-placeholder`]: {
+        height: controlHeightSM,
+        lineHeight: `${controlHeightSM - 4}px`,
       },
 
-      [controlCls]: {
-        display: 'flex',
-        flex: 1,
-        flexDirection: 'column',
-        minWidth: 0,
-        maxWidth: '100%',
+      [`${antCls}-select-selection-item`]: {
+        height: controlHeightSM,
+        lineHeight: `${controlHeightSM - 4}px`,
       },
-
-      [`&${componentCls}-control-wrap > ${controlCls}`]: {
-        whiteSpace: 'pre-line',
-        wordBreak: 'break-all',
-      },
-
-      [controlContentCls]: {
-        display: 'flex',
-        alignItems: 'center',
-      },
-
-      [controlComponentCls]: {
-        position: 'relative',
-        width: '100%',
-        minHeight: controlHeight,
-        lineHeight: `${controlHeight}px`,
-
-        [`> ${antCls}-input, > ${antCls}-input-affix-wrapper, > ${antCls}-select,
-        > ${antCls}-picker, > ${antCls}-input-number, > ${antCls}-cascader,
-        > ${antCls}-tree-select, > ${antCls}-upload, > ${antCls}-switch,
-        > ${antCls}-slider, > ${antCls}-select-view`]: {
-          width: '100%',
-        },
-      },
-
-      [`&${componentCls}-fullness > ${controlCls} > ${controlContentCls} > ${controlComponentCls} > *:first-child`]: {
-        width: '100%',
-      },
-
-      [`${controlComponentCls}-has-feedback-icon`]: {
-        display: 'flex',
-        flex: 1,
-        alignItems: 'center',
-        paddingInlineEnd: 8,
-        border: `1px solid ${colorBorder}`,
-        borderRadius,
-        outline: 'none',
-        transition: 'all 0.3s',
-        touchAction: 'manipulation',
-
-        [`${antCls}-input, ${antCls}-input-affix-wrapper, ${antCls}-select, ${antCls}-picker`]: {
-          border: 'none !important',
-          boxShadow: 'none !important',
-        },
-      },
-
-      [`${componentCls}-addon-before, ${componentCls}-addon-after`]: {
-        display: 'inline-flex',
-        flexShrink: 0,
-        alignItems: 'center',
-        minHeight: controlHeight,
-      },
-
-      [`${componentCls}-addon-before`]: {
-        marginInlineEnd: 8,
-      },
-
-      [`${componentCls}-addon-after`]: {
-        marginInlineStart: 8,
-      },
-
-      [`${componentCls}-indent`]: {
-        flex: '0 0 auto',
-        width: 16,
-      },
-
-      [`${helpCls}, ${extraCls}`]: {
-        clear: 'both',
-        minHeight: controlHeightSM,
-        paddingTop: 0,
-        color: colorTextDescription,
-        lineHeight: `${controlHeightSM}px`,
-        transition: 'color 0.3s cubic-bezier(0.215, 0.61, 0.355, 1)',
-      },
-
-      [`${helpCls}`]: {
-        '&-appear, &-enter': {
-          animationDuration: '0.3s',
-          animationFillMode: 'both',
-          animationTimingFunction: 'cubic-bezier(0.645, 0.045, 0.355, 1)',
-        },
-
-        '&-appear-active, &-enter-active': {
-          animationName: showHelpIn,
-        },
-      },
-
-      [`${componentCls}-error-help`]: {
-        color: `${colorError} !important`,
-      },
-
-      [`${componentCls}-warning-help`]: {
-        color: `${colorWarning} !important`,
-      },
-
-      [`${componentCls}-success-help`]: {
-        color: `${colorSuccess} !important`,
-      },
-
-      [`${componentCls}-feedback-icon`]: {
-        display: 'inline-flex',
-        flex: '0 0 auto',
-        alignItems: 'center',
-      },
-
-      '&-feedback-layout-terse': {
-        marginBottom: 8,
-
-        [`&${componentCls}-feedback-has-text:not(${componentCls}-inset)`]: {
-          marginBottom: 0,
-        },
-      },
-
-      '&-feedback-layout-loose': {
-        marginBottom: marginLG,
-
-        [`&${componentCls}-feedback-has-text:not(${componentCls}-inset)`]: {
-          marginBottom: 2,
-        },
-      },
-
-      '&-feedback-layout-none': {
-        marginBottom: 0,
-
-        [`&${componentCls}-feedback-has-text:not(${componentCls}-inset)`]: {
-          marginBottom: 0,
-        },
-      },
-
-      '&-feedback-layout-popover': {
-        marginBottom: 8,
-      },
-
-      [`&${componentCls}-success > ${controlCls} ${antCls}-input,
-      &${componentCls}-success > ${controlCls} ${antCls}-input-affix-wrapper,
-      &${componentCls}-success > ${controlCls} ${antCls}-select ${antCls}-select-selector,
-      &${componentCls}-success > ${controlCls} ${antCls}-picker`]: {
-        borderColor: `${colorSuccess} !important`,
-      },
-
-      [`&${componentCls}-warning > ${controlCls} ${antCls}-input,
-      &${componentCls}-warning > ${controlCls} ${antCls}-input-affix-wrapper,
-      &${componentCls}-warning > ${controlCls} ${antCls}-select ${antCls}-select-selector,
-      &${componentCls}-warning > ${controlCls} ${antCls}-picker`]: {
-        borderColor: `${colorWarning} !important`,
-      },
-
-      [`&${componentCls}-error > ${controlCls} ${antCls}-input,
-      &${componentCls}-error > ${controlCls} ${antCls}-input-affix-wrapper,
-      &${componentCls}-error > ${controlCls} ${antCls}-select ${antCls}-select-selector,
-      &${componentCls}-error > ${controlCls} ${antCls}-picker`]: {
-        borderColor: `${colorError} !important`,
-      },
-
-      [`&${componentCls}-control-align-left > ${controlCls} > ${controlContentCls}`]: {
-        justifyContent: 'flex-start',
-      },
-
-      [`&${componentCls}-control-align-right > ${controlCls} > ${controlContentCls}`]: {
-        justifyContent: 'flex-end',
-      },
-
-      [`&${componentCls}-label-align-left > ${labelCls}`]: {
-        justifyContent: 'flex-start',
-      },
-
-      [`&${componentCls}-label-align-right > ${labelCls}`]: {
-        justifyContent: 'flex-end',
-      },
-
-      [`&${componentCls}-bordered-none ${antCls}-input,
-      &${componentCls}-bordered-none ${antCls}-input-affix-wrapper,
-      &${componentCls}-bordered-none ${antCls}-select ${antCls}-select-selector,
-      &${componentCls}-bordered-none ${antCls}-picker`]: {
-        borderColor: 'transparent !important',
-        boxShadow: 'none !important',
-      },
-
-      '&-inset': {
-        paddingInlineStart: 12,
-        border: `1px solid ${colorSplit}`,
-        borderRadius,
-        transition: '0.3s all',
-
-        [`${antCls}-input, ${antCls}-input-affix-wrapper,
-        ${antCls}-select ${antCls}-select-selector, ${antCls}-picker`]: {
-          borderColor: 'transparent !important',
-          boxShadow: 'none !important',
-        },
-
-        '&:hover': {
-          borderColor: colorPrimaryBorderHover,
-        },
-      },
-
-      '&-inset-active': {
-        ...activeStyle,
-      },
-
-      '&-active': {
-        [`${controlComponentCls}-has-feedback-icon`]: {
-          ...activeStyle,
-        },
-      },
-
-      [`&:hover ${controlComponentCls}-has-feedback-icon`]: {
-        borderColor: colorPrimaryBorderHover,
-      },
-
-      '&-size-small': {
+      [`${antCls}-select-multiple:not(${antCls}-select-customize-input)
+          ${antCls}-select-selector`]: {
+        padding: '0px 2px',
+        height: controlHeightSM - 4,
         fontSize: fontSizeSM,
         lineHeight: `${controlHeightSM}px`,
 
-        [`> ${labelCls}`]: {
-          minHeight: controlHeightSM,
+        '&::after': {
+          height: controlHeightSM - 8,
+          lineHeight: `${controlHeightSM - 8}px`,
+        },
+
+        [`${antCls}-select-selection-search`]: {
+          height: controlHeightSM - 8,
+          lineHeight: `${controlHeightSM - 8}px`,
+          marginInlineStart: 0,
+
+          '&-input': {
+            height: controlHeightSM,
+            lineHeight: `${controlHeightSM - 4}px`,
+          },
+        },
+
+        [`${antCls}-select-selection-placeholder`]: {
+          height: controlHeightSM - 4,
           lineHeight: `${controlHeightSM}px`,
+          marginInlineStart: 4,
         },
 
-        [`> ${controlCls} > ${controlContentCls},
-        > ${controlCls} > ${controlContentCls} > ${controlComponentCls}`]: {
-          minHeight: controlHeightSM,
-        },
-      },
+        [`${antCls}-select-selection-overflow-item`]: {
+          alignSelf: 'flex-start',
 
-      '&-size-large': {
-        fontSize: fontSizeLG,
-        lineHeight: `${controlHeightLG}px`,
-
-        [`> ${labelCls}`]: {
-          minHeight: controlHeightLG,
-          lineHeight: `${controlHeightLG}px`,
-        },
-
-        [`> ${controlCls} > ${controlContentCls},
-        > ${controlCls} > ${controlContentCls} > ${controlComponentCls}`]: {
-          minHeight: controlHeightLG,
+          [`${antCls}-select-selection-item`]: {
+            lineHeight: `${controlHeightSM - 10}px`,
+            height: controlHeightSM - 8,
+          },
         },
       },
 
-      [`${antCls}-input-number`]: {
-        width: '100%',
-        verticalAlign: 'top',
+      [`&${componentCls}-feedback-layout-terse`]: {
+        marginBottom: 8,
 
-        [`+ ${formTextCls}`]: {
-          marginInlineStart: 8,
+        [`&${componentCls}-feedback-has-text:not(${componentCls}-inset)`]: {
+          marginBottom: 0,
         },
       },
 
-      [`${antCls}-radio-group, ${antCls}-checkbox-group`]: {
-        display: 'inline-flex',
-        flexWrap: 'wrap',
-        gap: 8,
-        alignItems: 'center',
-        minHeight: controlHeight,
-      },
+      [`&${componentCls}-feedback-layout-loose`]: {
+        marginBottom: marginLG,
 
-      [`${antCls}-radio-wrapper, ${antCls}-checkbox-wrapper`]: {
-        margin: 0,
-        fontWeight: 'normal',
-        verticalAlign: 'middle',
-        cursor: 'pointer',
-      },
-
-      [`${antCls}-switch`]: {
-        minHeight: 22,
-      },
-
-      [`${antCls}-input[type='radio'], ${antCls}-input[type='checkbox']`]: {
-        width: fontSize,
-        height: fontSize,
+        [`&${componentCls}-feedback-has-text:not(${componentCls}-inset)`]: {
+          marginBottom: 0,
+        },
       },
     },
   }
 }
 
-export const useStyle = genStyleHook('FormItem', token => genFormItemStyle(token))
+const genLargeStyle: GenerateStyle = token => {
+  const { componentCls, antCls, fontSizeLG, controlHeightLG, controlHeightSM, marginLG, lineHeightLG } = token
+  return {
+    fontSize: fontSizeLG,
+    lineHeight: `${controlHeightLG}px`,
+    [`${componentCls}-label`]: {
+      lineHeight: `${controlHeightLG}px`,
+      minHeight: controlHeightLG - 2,
+
+      '> label': {
+        height: controlHeightLG,
+      },
+    },
+
+    [`${componentCls}-control-content`]: {
+      ' &-component': {
+        minHeight: controlHeightLG - 2,
+        lineHeight: lineHeightLG,
+      },
+    },
+
+    [`${componentCls}-help,
+      ${componentCls}-extra`]: {
+      minHeight: controlHeightSM,
+      lineHeight: `${controlHeightSM}px`,
+    },
+
+    [`${componentCls}-control-content`]: {
+      minHeight: controlHeightLG - 2,
+    },
+
+    [`${antCls}-input`]: {
+      fontSize: fontSizeLG,
+    },
+
+    [`${antCls}-input-number`]: {
+      fontSize: fontSizeLG,
+
+      input: {
+        height: controlHeightLG - 2,
+      },
+    },
+
+    [`${antCls}-input-affix-wrapper,
+      ${antCls}-picker`]: {
+      padding: `0px 11px`,
+      lineHeight: `${controlHeightLG - 2}px`,
+      input: {
+        height: controlHeightLG - 2,
+        fontSize: fontSizeLG,
+      },
+    },
+
+    [`${antCls}-btn`]: {
+      height: controlHeightLG,
+      padding: '0 8px',
+    },
+
+    [`${antCls}-radio-button-wrapper`]: {
+      height: controlHeightLG,
+      lineHeight: `${controlHeightLG}px`,
+    },
+
+    [`${antCls}-cascader-picker`]: {
+      height: controlHeightLG - 2,
+
+      input: {
+        padding: '0 11px',
+        height: controlHeightLG - 2,
+        fontSize: fontSizeLG,
+      },
+    },
+
+    [`${antCls}-select-single:not(${antCls}-select-customize-input) ${antCls}-select-selector`]: {
+      padding: `0px 11px`,
+      height: controlHeightLG,
+      fontSize: fontSizeLG,
+      lineHeight: `${controlHeightLG}px`,
+
+      [`${antCls}-select-selection-search`]: {
+        height: controlHeightLG,
+        lineHeight: `${controlHeightLG - 2}px`,
+
+        '&-input': {
+          height: controlHeightLG,
+          lineHeight: `${controlHeightLG - 2}px`,
+        },
+      },
+
+      [`${antCls}-select-selection-placeholder`]: {
+        height: controlHeightLG,
+        lineHeight: `${controlHeightLG}px`,
+      },
+
+      [`${antCls}-select-selection-item`]: {
+        height: controlHeightLG,
+        lineHeight: `${controlHeightLG}px`,
+      },
+      [`${antCls}-select-multiple:not(${antCls}-select-customize-input)
+          ${antCls}-select-selector`]: {
+        padding: '0px 2px',
+        height: controlHeightLG - 2,
+        fontSize: fontSizeLG,
+        lineHeight: `${controlHeightLG}px`,
+
+        '&::after': {
+          height: controlHeightLG - 8,
+          lineHeight: `${controlHeightLG - 8}px`,
+        },
+
+        [`${antCls}-select-selection-search`]: {
+          height: controlHeightLG - 8,
+          lineHeight: `${controlHeightLG - 8}px`,
+
+          '&-input': {
+            height: controlHeightLG,
+            lineHeight: `${controlHeightLG - 12}px`,
+          },
+        },
+
+        [`${antCls}-select-selection-placeholder`]: {
+          height: controlHeightLG - 8,
+          lineHeight: `${controlHeightLG - 8}px`,
+        },
+
+        [`${antCls}-select-selection-overflow-item`]: {
+          alignSelf: 'flex-start',
+
+          [`${antCls}-select-selection-item`]: {
+            lineHeight: `${controlHeightLG - 10}px`,
+            height: controlHeightLG - 8,
+          },
+        },
+      },
+
+      [`&${componentCls}-feedback-layout-terse`]: {
+        marginBottom: 8,
+
+        [`&${componentCls}-feedback-has-text:not(${componentCls}-inset)`]: {
+          marginBottom: 0,
+        },
+      },
+
+      [`&${componentCls}-feedback-layout-loose`]: {
+        marginBottom: marginLG,
+
+        [`&${componentCls}-feedback-has-text:not(${componentCls}-inset)`]: {
+          marginBottom: 0,
+        },
+      },
+    },
+  }
+}
+
+const genLabelStyle: GenerateStyle = token => {
+  const { componentCls, controlHeight, controlHeightSM, marginLG, marginSM, lineHeight } = token
+  return {
+    lineHeight: `${controlHeight}px`,
+    minHeight: controlHeight - 2,
+    position: 'relative',
+    display: 'flex',
+    color: token.colorTextHeading,
+
+    label: {
+      cursor: 'text',
+    },
+
+    '&-content': {
+      overflow: 'hidden',
+      textOverflow: 'ellipsis',
+      whiteSpace: 'nowrap',
+      label: {
+        whiteSpace: 'nowrap',
+      },
+    },
+
+    '&-tooltip': {
+      cursor: 'help',
+      '*': {
+        cursor: 'help',
+      },
+      label: {
+        borderBottom: '1px dashed currentColor',
+      },
+    },
+
+    '&-feedback-layout': {
+      '&-terse': {
+        marginBottom: marginSM,
+      },
+
+      '&-loose': {
+        marginBottom: marginLG,
+      },
+
+      '&-none': {
+        marginBottom: 0,
+      },
+
+      '&-terse, &-loosee, &-none': {
+        [`&.${componentCls}-feedback-has-text:not(${componentCls}-inset)`]: {
+          marginBottom: 0,
+        },
+      },
+    },
+
+    '&-control': {
+      flex: 1,
+      maxWidth: '100%',
+
+      [`&.${componentCls}-control-content`]: {
+        display: 'flex',
+
+        '&-component': {
+          width: '100%',
+          minHeight: controlHeight - 2,
+          lineHeight: lineHeight,
+
+          '&-has-feedback-icon': {
+            flex: 1,
+            position: 'relative',
+            display: 'flex',
+            alignItems: 'center',
+          },
+        },
+
+        [`${componentCls}-addon`]: {
+          '&-before': {
+            marginInlineEnd: marginSM,
+          },
+
+          '&-after': {
+            marginInlineEnd: marginSM,
+          },
+
+          '&-before, &-after': {
+            display: 'inline-flex',
+            alignItems: 'center',
+            minHeight: controlHeight,
+            flexShrink: 0,
+          },
+        },
+      },
+
+      [`${componentCls}-help,
+        ${componentCls}-extra`]: {
+        minHeight: controlHeightSM,
+        lineHeight: `${controlHeightSM}px`,
+        color: token.colorTextSecondary,
+      },
+    },
+  }
+}
+
+const genFormItemStyle: GenerateStyle = token => {
+  const { componentCls, fontSize, marginLG } = token
+  return {
+    [componentCls]: {
+      display: 'flex',
+      position: 'relative',
+      marginBottom: marginLG,
+      fontSize: fontSize,
+
+      [`${componentCls}-label`]: genLabelStyle(token),
+
+      [`&${componentCls}-size-small`]: genSmallStyle(token),
+
+      [`&${componentCls}-size-large`]: genLargeStyle(token),
+
+      '&-label': {
+        '&-align': {
+          [`&-left`]: {
+            [`> ${componentCls}-label`]: {
+              justifyContent: 'flex-start',
+            },
+          },
+
+          [`&-right`]: {
+            [`> ${componentCls}-label`]: {
+              justifyContent: 'flex-end',
+            },
+          },
+        },
+        ['&-wrap']: {
+          [`${componentCls}-label`]: {
+            label: {
+              whiteSpace: 'pre-line',
+              wordBreak: 'break-all',
+            },
+          },
+        },
+      },
+    },
+  }
+}
+
+export const useStyle = genStyleHook('FormItem', token => {
+  return [genFormItemStyle(token), getAnimationStyle(token), genOtherStyle(token), getGridStyle(token)]
+})

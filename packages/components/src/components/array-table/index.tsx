@@ -2,7 +2,7 @@ import type { ArrayField, FieldDisplayTypes, GeneralField } from '@formvk/core'
 import type { Schema } from '@formvk/schema'
 import { isArr, isBool, isFn } from '@formvk/shared'
 import { RecursionField, useField, useFieldSchema } from '@formvk/vue'
-import { Pagination, Table } from 'antdv-next'
+import { Badge, Pagination, Select, Space, Table } from 'antdv-next'
 import type { TableProps } from 'antdv-next'
 import SortableJS from 'sortablejs'
 import type { InjectionKey } from 'vue'
@@ -154,6 +154,34 @@ export const ArrayTable = defineComponent<
       return dataSource.value.slice(startIndex.value, startIndex.value + pageSize.value)
     })
 
+    // 页码下拉与 antd 保持一致：存在错误反馈的页标记红点
+    const statusInfo = computed(() => {
+      const currentField = field.value as ArrayField
+      const errors = currentField?.errors ?? []
+      const baseAddress = String(currentField?.address ?? '')
+      const parseIndex = (address?: string) => {
+        const raw = String(address ?? '')
+        const sliced = baseAddress ? raw.slice(raw.indexOf(baseAddress)) : raw
+        return Number(sliced.match(/(\d+)/)?.[1])
+      }
+      let hasError = false
+      const options = Array.from({ length: totalPage.value }, (_, index) => {
+        const page = index + 1
+        const pageStart = (page - 1) * pageSize.value
+        const pageEnd = page * pageSize.value
+        const pageHasError = errors.some(({ address }) => {
+          const currentIndex = parseIndex(address)
+          return currentIndex >= pageStart && currentIndex <= pageEnd
+        })
+        if (pageHasError) hasError = true
+        return {
+          label: pageHasError ? <Badge dot>{page}</Badge> : page,
+          value: page,
+        }
+      })
+      return { options, hasError }
+    })
+
     watch(totalPage, value => {
       if (value > 0 && value < current.value) {
         current.value = value
@@ -243,34 +271,49 @@ export const ArrayTable = defineComponent<
         <div class={cls(prefixCls, hashId.value, attrs.class as string)} style={attrs.style as any}>
           <ArrayBase>
             <Table
+              size="small"
+              bordered
               {...attrs}
               ref={tableRef}
               rowKey={indexKey}
               dataSource={pageDataSource.value}
               columns={slots.default?.() ? undefined : columns.value}
-              size={(attrs.size as any) ?? 'small'}
               pagination={false}
               class={cls(`${prefixCls}-table`)}
             >
               {slots.default?.()}
             </Table>
             {showPagination.value && totalPage.value > 0 ? (
-              <div class={`${prefixCls}-pagination`}>
-                <Pagination
-                  current={current.value}
-                  pageSize={pageSize.value}
-                  total={total.value}
-                  showSizeChanger
-                  pageSizeOptions={[10, 20, 50, 100]}
-                  onChange={(page: number, size: number) => {
-                    if (size !== pageSize.value) {
-                      pageSize.value = size
-                      current.value = 1
-                      return
-                    }
-                    current.value = page
-                  }}
-                />
+              <div class={`${prefixCls}-pagination`} style={{ marginTop: 5, marginBottom: 5 }}>
+                <Space>
+                  <Select
+                    value={current.value}
+                    onChange={(page: number) => {
+                      current.value = page
+                    }}
+                    options={statusInfo.value.options as any}
+                    virtual
+                    style={{ width: `${Math.max(String(totalPage.value).length * 15, 60)}px` }}
+                    class={cls(`${prefixCls}-status-select`, hashId.value, {
+                      'has-error': statusInfo.value.hasError,
+                    })}
+                  />
+                  <Pagination
+                    current={current.value}
+                    pageSize={pageSize.value}
+                    total={total.value}
+                    showSizeChanger
+                    pageSizeOptions={[10, 20, 50, 100]}
+                    onChange={(page: number, size: number) => {
+                      if (size !== pageSize.value) {
+                        pageSize.value = size
+                        current.value = 1
+                        return
+                      }
+                      current.value = page
+                    }}
+                  />
+                </Space>
               </div>
             ) : null}
             {sources.value.map((column, key) => {

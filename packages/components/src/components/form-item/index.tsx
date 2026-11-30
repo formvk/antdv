@@ -1,12 +1,12 @@
 import {
-  CheckCircleFilled,
-  CloseCircleFilled,
-  ExclamationCircleFilled,
+  CheckCircleOutlined,
+  CloseCircleOutlined,
+  ExclamationCircleOutlined,
   QuestionCircleOutlined,
 } from '@antdv-next/icons'
 import { isVoidField } from '@formvk/core'
 import { connect, mapProps } from '@formvk/vue'
-import { Tooltip } from 'antdv-next'
+import { Popover, Tooltip } from 'antdv-next'
 import { computed, defineComponent, h, provide, ref } from 'vue'
 import type { CSSProperties, PropType, VNodeChild } from 'vue'
 
@@ -19,9 +19,9 @@ import { useStyle } from './style'
 export * from './hooks'
 
 const ICON_MAP: Record<string, any> = {
-  error: CloseCircleFilled,
-  success: CheckCircleFilled,
-  warning: ExclamationCircleFilled,
+  error: CloseCircleOutlined,
+  success: CheckCircleOutlined,
+  warning: ExclamationCircleOutlined,
 }
 
 const EMPTY_LAYOUT = {}
@@ -196,10 +196,11 @@ export const BaseItem = defineComponent({
       const layout = merged.value
       if (layout.feedbackLayout === 'popover') {
         return (
-          <Tooltip
+          <Popover
+            autoAdjustOverflow
+            classes={{ root: `${prefixCls}-popover` }}
             placement="top"
-            open={!!layout.feedbackText}
-            title={
+            content={
               <div
                 class={cls({
                   [`${prefixCls}-${layout.feedbackStatus}-help`]: !!layout.feedbackStatus,
@@ -209,9 +210,11 @@ export const BaseItem = defineComponent({
                 {renderFeedbackStatusIcon()} {layout.feedbackText}
               </div>
             }
+            open={!!layout.feedbackText}
+            getPopupContainer={layout.getPopupContainer}
           >
             {renderContent()}
-          </Tooltip>
+          </Popover>
         )
       }
       return renderContent()

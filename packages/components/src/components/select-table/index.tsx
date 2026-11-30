@@ -1,4 +1,3 @@
-import { SearchOutlined } from '@antdv-next/icons'
 import type { GeneralField } from '@formvk/core'
 import type { Schema } from '@formvk/schema'
 import { isArr, isBool, isFn } from '@formvk/shared'
@@ -12,6 +11,8 @@ import { cls, isComponentOf, usePrefixCls } from '../../shared'
 import { checkSlackly, flattenOptions, getIndeterminate, getSize, getTitleAddon, useFilterOptions } from './hooks'
 import { useStyle } from './style'
 import { getOutputData, getUISelected } from './utils'
+
+const Search = Input.Search
 
 interface ObservableColumnSource {
   field?: GeneralField
@@ -367,18 +368,16 @@ export const SelectTable = defineComponent<SelectTablePublicProps>({
       return (
         <div class={cls(prefixCls, hashId.value, attrsClass as string)} style={attrsStyle as any}>
           {props.showSearch ? (
-            <Input
+            <Search
               {...(props.searchProps as any)}
-              value={searchValue.value}
               class={cls(`${prefixCls}-search`, props.searchProps?.class)}
               style={{ width: '100%', ...props.searchProps?.style }}
-              placeholder={props.searchProps?.placeholder ?? '请输入搜索内容'}
-              allowClear
-              prefix={<SearchOutlined />}
+              onSearch={(value: string) => onInnerSearch(value)}
+              onUpdate:value={(value: string) => onInnerSearch(value)}
               disabled={disabled.value}
               readOnly={readOnly.value}
               size={toAntdSize(searchSize) as any}
-              onUpdate:value={(value: string) => onInnerSearch(value)}
+              loading={loading.value}
             />
           ) : null}
           <Table

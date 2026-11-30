@@ -8,6 +8,7 @@ import { computed, defineComponent, ref, watch } from 'vue'
 
 import { cls, isComponentOf, usePrefixCls } from '../../shared'
 import { ArrayBase, ArrayBaseItem } from '../array-base'
+import { useStyle } from './style'
 
 export interface IArrayCollapseProps {
   /** 默认展开的面板数量 */
@@ -69,6 +70,7 @@ export const ArrayCollapse = defineComponent<Omit<CollapseProps, 'activeKey'> & 
     const field = useField<ArrayField>()
     const schema = useFieldSchema()
     const prefixCls = usePrefixCls('array-collapse', props)
+    const hashId = useStyle(prefixCls)
     const activeKeys = ref<string[]>(
       field.value ? takeDefaultActiveKeys(field.value as ArrayField, props.defaultOpenPanelCount) : []
     )
@@ -175,7 +177,7 @@ export const ArrayCollapse = defineComponent<Omit<CollapseProps, 'activeKey'> & 
           }}
         >
           {!dataSource.length ? (
-            <Card class={cls(`${prefixCls}-item`, attrs.class as string)}>
+            <Card class={cls(`${prefixCls}-item`, hashId.value, attrs.class as string)}>
               <Empty />
             </Card>
           ) : null}
@@ -183,7 +185,7 @@ export const ArrayCollapse = defineComponent<Omit<CollapseProps, 'activeKey'> & 
             {...attrs}
             accordion={props.accordion}
             activeKey={activeKey}
-            class={cls(`${prefixCls}-item`, attrs.class as string)}
+            class={cls(`${prefixCls}-item`, hashId.value, attrs.class as string)}
             items={collapseItems.value as any}
             onUpdate:activeKey={(keys: any) => {
               activeKeys.value = toArr(keys).map(String)

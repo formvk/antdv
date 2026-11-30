@@ -6,11 +6,7 @@ export const useStyle = genStyleHook('SelectTable', token => {
   return {
     [componentCls]: {
       [`${componentCls}-search`]: {
-        maxWidth: 320,
-      },
-
-      [`${componentCls}-selection`]: {
-        verticalAlign: 'middle',
+        marginBottom: 8,
       },
     },
   }
