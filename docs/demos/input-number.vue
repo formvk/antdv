@@ -30,8 +30,8 @@ const schema = createSchema({
   step: f.InputNumber({ title: '步长 5', componentProps: { step: 5 } }),
   precision: f.InputNumber({ title: '保留两位小数', componentProps: { precision: 2, step: 0.01 } }),
   controls: f.InputNumber({
-    title: '按钮位置',
-    componentProps: { controlsPosition: 'right', stepStrictly: true },
+    title: '隐藏按钮',
+    componentProps: { controls: false },
   }),
 })
 

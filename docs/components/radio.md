@@ -18,8 +18,9 @@
 | 属性 | 类型 | 说明 |
 | --- | --- | --- |
 | `value` | `boolean` | 是否选中，由内核注入并映射到 `checked` |
-| `label` | `string \| number \| boolean` | 单选项的文案 |
 | `disabled` | `boolean` | 禁用选择 |
+
+单个 `Radio` 的文案通过 Schema 的 `content` 传入。
 
 ### RadioGroup
 

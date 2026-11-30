@@ -6,5 +6,6 @@
       "@formvk/antdv": ["../packages/components/src/index.ts"]
     }
   },
-  "include": ["demos", ".vitepress/**/*"]
+  "include": ["demos", ".vitepress/**/*"],
+  "exclude": [".vitepress/dist", ".vitepress/cache"]
 }

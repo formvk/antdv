@@ -45,7 +45,7 @@ const schema = createSchema({
   }),
   single: f.Radio({
     title: '单个 Radio（布尔值）',
-    componentProps: { value: true, label: '同意协议' },
+    content: '同意协议',
   }),
 })
 

@@ -42,7 +42,8 @@ const grid = createFormGrid({
 
 const schema = createSchema({
   grid: f.FormGrid({
-    componentProps: { grid },
+    // Grid 实例类型较深，显式收窄避免 createSchema 递归推导
+    componentProps: { grid: grid as any },
     properties: {
       name: f.Input({ title: '姓名' }),
       email: f.Input({ title: '邮箱' }),

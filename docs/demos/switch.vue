@@ -21,7 +21,7 @@ const schema = createSchema({
   basic: f.Switch({ title: '基础开关' }),
   text: f.Switch({
     title: '带文案',
-    componentProps: { activeText: '开', inactiveText: '关' },
+    componentProps: { checkedChildren: '开', unCheckedChildren: '关' },
   }),
   disabled: f.Switch({ title: '禁用', componentProps: { disabled: true } }),
 })

@@ -2,7 +2,7 @@
 
 开关组件，基于 Ant Design Vue Next `Switch` 封装，将字段值映射到 `checked`，用于布尔值的切换。
 
-<demo vue="../demos/switch.vue" title="基础开关、文案与禁用" description="activeText / inactiveText / disabled" />
+<demo vue="../demos/switch.vue" title="基础开关、文案与禁用" description="checkedChildren / unCheckedChildren / disabled" />
 
 ## 何时使用
 
@@ -16,9 +16,9 @@
 | 属性 | 类型 | 说明 |
 | --- | --- | --- |
 | `value` | `boolean` | 字段值，由内核注入并映射到 `checked` |
-| `activeText` | `string` | 选中时展示的文案 |
-| `inactiveText` | `string` | 未选中时展示的文案 |
-| `activeValue` / `inactiveValue` | `boolean \| string \| number` | 选中 / 未选中时的值，默认 `true` / `false` |
+| `checkedChildren` | `VNodeChild` | 选中时展示的文案 |
+| `unCheckedChildren` | `VNodeChild` | 未选中时展示的文案 |
+| `checkedValue` / `unCheckedValue` | `boolean \| string \| number \| object` | 选中 / 未选中时的值，默认 `true` / `false` |
 | `disabled` | `boolean` | 禁用切换 |
 
 ## 注意事项

@@ -34,15 +34,13 @@ const schema = createSchema({
   longLabel: f.Input({ title: '很长的 label 文本可以换行', decoratorProps: { labelWidth: 90, labelWrap: true } }),
   wrapperWrap: f.Select({
     title: '控件换行',
+    enum: [
+      { label: '苹果', value: 'apple' },
+      { label: '香蕉', value: 'banana' },
+      { label: '樱桃', value: 'cherry' },
+    ],
     decoratorProps: { wrapperWidth: 140, wrapperWrap: true },
-    componentProps: {
-      multiple: true,
-      options: [
-        { label: '苹果', value: 'apple' },
-        { label: '香蕉', value: 'banana' },
-        { label: '樱桃', value: 'cherry' },
-      ],
-    },
+    componentProps: { mode: 'multiple' },
   }),
 })
 

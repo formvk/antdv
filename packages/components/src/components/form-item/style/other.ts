@@ -296,6 +296,7 @@ export const genOtherStyle: GenerateStyle = token => {
         [`${antCls}-input-number,
           ${antCls}-picker,
           ${antCls}-cascader-picker:focus ${antCls}-cascader-input,
+          ${antCls}-select:not(${antCls}-select-customize-input),
           ${antCls}-select:not(${antCls}-select-customize-input)
           ${antCls}-select-selector,
           ${antCls}-input-affix-wrapper,
@@ -325,6 +326,7 @@ export const genOtherStyle: GenerateStyle = token => {
         [`${antCls}-input-number,
           ${antCls}-picker,
           ${antCls}-cascader-picker:focus ${antCls}-cascader-input,
+          ${antCls}-select:not(${antCls}-select-customize-input),
           ${antCls}-select:not(${antCls}-select-customize-input)
           ${antCls}-select-selector,
           ${antCls}-input`]: {
@@ -341,6 +343,7 @@ export const genOtherStyle: GenerateStyle = token => {
           ${antCls}-input-affix-wrapper,
           ${antCls}-picker,
           ${antCls}-cascader-picker:focus ${antCls}-cascader-input,
+          ${antCls}-select:not(${antCls}-select-customize-input),
           ${antCls}-select:not(${antCls}-select-customize-input)
           ${antCls}-select-selector,
           ${antCls}-input`]: {

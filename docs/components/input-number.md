@@ -2,7 +2,7 @@
 
 数字输入组件，基于 Ant Design Vue Next `InputNumber` 封装。阅读态自动切换为 `TextInputNumber`，并保留 `formatter` 的格式化效果。
 
-<demo vue="../demos/input-number.vue" title="min / max / step / precision / controlsPosition / stepStrictly" description="常见数字输入配置，含 readPretty 阅读态" />
+<demo vue="../demos/input-number.vue" title="min / max / step / precision / controls" description="常见数字输入配置，含 readPretty 阅读态" />
 
 ## 何时使用
 
@@ -19,8 +19,7 @@
 | `min` / `max` | `number` | 最小值 / 最大值 |
 | `step` | `number` | 步长 |
 | `precision` | `number` | 小数精度 |
-| `controlsPosition` | `'' \| 'right'` | 加减按钮位置 |
-| `stepStrictly` | `boolean` | 是否只允许输入步长的整数倍 |
+| `controls` | `boolean \| { upIcon, downIcon }` | 是否展示加减按钮 |
 | `disabled` | `boolean` | 禁用输入 |
 
 ## 阅读态

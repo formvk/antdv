@@ -42,14 +42,16 @@ const options = [
 ]
 
 const schema = createSchema({
-  basic: f.Cascader({ title: '级联选择', componentProps: { options } }),
+  basic: f.Cascader({ title: '级联选择', enum: options }),
   strict: f.Cascader({
     title: '选择任意一级',
-    componentProps: { options, changeOnSelect: true },
+    enum: options,
+    componentProps: { changeOnSelect: true },
   }),
   multiple: f.Cascader({
     title: '多选',
-    componentProps: { options, multiple: true, maxTagCount: 'responsive' },
+    enum: options,
+    componentProps: { multiple: true, maxTagCount: 'responsive' },
   }),
 })
 

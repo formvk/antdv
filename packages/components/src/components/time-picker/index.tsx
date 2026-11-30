@@ -10,6 +10,12 @@ type TimePickerWrapperProps = {
   modelValue?: any
   /** 展示格式，默认 HH:mm:ss */
   format?: string
+  hourStep?: number
+  minuteStep?: number
+  secondStep?: number
+  allowClear?: boolean
+  disabled?: boolean
+  showNow?: boolean
 }
 
 const createTimePicker = (range: boolean, name: string) =>

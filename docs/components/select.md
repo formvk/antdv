@@ -2,7 +2,7 @@
 
 下拉选择组件，基于 Ant Design Vue Next `Select` 封装。Schema 中的 `enum` 会通过 `dataSource` 自动映射为 `options`，字段校验中时后缀展示加载图标；阅读态自动切换为 `TextSelect`。
 
-<demo vue="../demos/select.vue" title="单选 / 多选 / 搜索 / options" description="覆盖常见的 Select 配置，含 readPretty 阅读态" />
+<demo vue="../demos/select.vue" title="单选 / 多选 / 搜索 / enum" description="覆盖常见的 Select 配置，含 readPretty 阅读态" />
 
 ## 何时使用
 
@@ -25,7 +25,7 @@
 | `loading` | `boolean` | 加载中状态 |
 | `placeholder` | `string` | 占位文案 |
 
-选项通过 `options` 属性传入；需要自定义选项内容时使用 `optionRender`，而不是手写 `Option` 子节点。
+Schema 中通过 `enum` 声明选项，组件会自动映射到 `options`；直接使用组件时通过 `options` 属性传入。需要自定义选项内容时使用 `optionRender`，而不是手写 `Option` 子节点。
 
 ## 阅读态
 

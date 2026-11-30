@@ -3,6 +3,7 @@ import type { Field } from '@formvk/core'
 import { isArr, toArr } from '@formvk/shared'
 import { connect, mapProps, useField } from '@formvk/vue'
 import { Button, Upload as AntUpload, UploadDragger as AntUploadDragger } from 'antdv-next'
+import type { UploadProps } from 'antdv-next'
 import { defineComponent, watch } from 'vue'
 import type { PropType, VNodeChild } from 'vue'
 
@@ -10,12 +11,11 @@ import { cls, useFieldModel, usePrefixCls } from '../../shared'
 import { UPLOAD_PLACEHOLDER } from './placeholder'
 import { useStyle } from './style'
 
-export interface IUploadProps {
+export type IUploadProps = Omit<UploadProps, 'fileList' | 'onChange'> & {
   fileList?: any[]
   textContent?: VNodeChild
   onChange?: (fileList: any[]) => void
   serviceErrorMessage?: string
-  listType?: string
 }
 
 export type IDraggerUploadProps = IUploadProps
@@ -102,7 +102,7 @@ const useUploadValidator = (serviceErrorMessage = 'Upload Service Error') => {
 
 const modelProp = { type: null as unknown as PropType<any>, default: undefined }
 
-const UploadWrapper = defineComponent({
+const UploadWrapper = defineComponent<IUploadProps>({
   name: 'Upload',
   inheritAttrs: false,
   props: {
@@ -142,7 +142,7 @@ const UploadWrapper = defineComponent({
   },
 })
 
-const DraggerWrapper = defineComponent({
+const DraggerWrapper = defineComponent<IDraggerUploadProps>({
   name: 'UploadDragger',
   inheritAttrs: false,
   props: {

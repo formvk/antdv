@@ -1,12 +1,13 @@
 import { connect, mapReadPretty, useField } from '@formvk/vue'
 import { InputPassword } from 'antdv-next'
+import type { InputPasswordProps } from 'antdv-next'
 import { computed, defineComponent } from 'vue'
 import type { CSSProperties, PropType } from 'vue'
 
 import { useFieldModel } from '../../shared'
 import { TextInput } from '../preview-text'
 
-export interface IPasswordProps {
+export interface IPasswordProps extends InputPasswordProps {
   checkStrength?: boolean
   /** 是否展示密码可见性切换按钮 */
   showPassword?: boolean

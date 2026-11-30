@@ -1,6 +1,7 @@
 import { isVoidField } from '@formvk/core'
 import { connect, mapProps } from '@formvk/vue'
 import { Transfer as AntTransfer } from 'antdv-next'
+import type { TransferProps } from 'antdv-next'
 import { defineComponent } from 'vue'
 import type { PropType } from 'vue'
 
@@ -8,7 +9,7 @@ import { useFieldModel } from '../../shared'
 
 const renderTitle = (item: any) => item.title ?? null
 
-const TransferWrapper = defineComponent({
+const TransferWrapper = defineComponent<TransferProps & { modelValue?: any }>({
   name: 'Transfer',
   inheritAttrs: false,
   props: {
