@@ -25,8 +25,11 @@ const genSmallStyle: GenerateStyle = token => {
       },
     },
 
-    [`${componentCls}-help,
-      ${componentCls}-extra`]: {
+    [`${componentCls}-help-content`]: {
+      lineHeight: `${controlHeightSM - 4}px`,
+    },
+
+    [`${componentCls}-extra`]: {
       minHeight: controlHeightSM - 4,
       lineHeight: `${controlHeightSM - 4}px`,
     },
@@ -43,6 +46,23 @@ const genSmallStyle: GenerateStyle = token => {
       input: {
         height: controlHeightSM - 4,
         fontSize: fontSizeSM,
+      },
+    },
+
+    [`${antCls}-input`]: {
+      fontSize: fontSizeSM,
+    },
+
+    [`${antCls}-input:not(textarea)`]: {
+      height: controlHeightSM,
+    },
+
+    [`${antCls}-select-single:not(${antCls}-select-customize-input)`]: {
+      height: controlHeightSM,
+      fontSize: fontSizeSM,
+
+      [`${antCls}-select-content`]: {
+        lineHeight: `${controlHeightSM - 2}px`,
       },
     },
 
@@ -160,8 +180,11 @@ const genLargeStyle: GenerateStyle = token => {
       },
     },
 
-    [`${componentCls}-help,
-      ${componentCls}-extra`]: {
+    [`${componentCls}-help-content`]: {
+      lineHeight: `${controlHeightSM}px`,
+    },
+
+    [`${componentCls}-extra`]: {
       minHeight: controlHeightSM,
       lineHeight: `${controlHeightSM}px`,
     },
@@ -172,6 +195,10 @@ const genLargeStyle: GenerateStyle = token => {
 
     [`${antCls}-input`]: {
       fontSize: fontSizeLG,
+    },
+
+    [`${antCls}-input:not(textarea)`]: {
+      height: controlHeightLG,
     },
 
     [`${antCls}-input-number`]: {
@@ -189,6 +216,15 @@ const genLargeStyle: GenerateStyle = token => {
       input: {
         height: controlHeightLG - 2,
         fontSize: fontSizeLG,
+      },
+    },
+
+    [`${antCls}-select-single:not(${antCls}-select-customize-input)`]: {
+      height: controlHeightLG,
+      fontSize: fontSizeLG,
+
+      [`${antCls}-select-content`]: {
+        lineHeight: `${controlHeightLG - 2}px`,
       },
     },
 
@@ -383,9 +419,11 @@ const genLabelStyle: GenerateStyle = token => {
         },
       },
 
-      [`${componentCls}-help,
-        ${componentCls}-extra`]: {
-        minHeight: controlHeightSM,
+      [`${componentCls}-help-content`]: {
+        lineHeight: `${controlHeightSM}px`,
+      },
+
+      [`${componentCls}-extra`]: {
         lineHeight: `${controlHeightSM}px`,
         color: token.colorTextSecondary,
       },

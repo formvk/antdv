@@ -65,7 +65,7 @@ describe('ArrayItems', () => {
       ArrayTabs: () => f.ArrayTabs([f.Input({ title: '姓名' }), f.Input({ title: '年龄' })]),
     }
 
-    for (const [name, createSchemaNode] of Object.entries(factories)) {
+    const cases = Object.entries(factories).map(([name, createSchemaNode]) => {
       const form = createForm({ values: { tuple: ['a', 'b'] } })
       const schema = createSchema({ tuple: createSchemaNode() })
       const wrapper = mount(() => (
@@ -75,8 +75,11 @@ describe('ArrayItems', () => {
           </Form>
         </OptionsProvider>
       ))
+      return { name, wrapper }
+    })
 
-      await new Promise(resolve => setTimeout(resolve, 0))
+    await new Promise(resolve => setTimeout(resolve, 0))
+    for (const { name, wrapper } of cases) {
       expect(inputValues(wrapper), name).toEqual(['a', 'b'])
       wrapper.unmount()
     }

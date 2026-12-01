@@ -404,8 +404,8 @@ export const genOtherStyle: GenerateStyle = token => {
 
           [`${componentCls}-control-content-component`]: {
             width: '100%',
-            minHeight: controlHeight - 2,
-            lineHeight: `${controlHeight - 2}px`,
+            minHeight: controlHeight,
+            lineHeight: `${controlHeight}px`,
 
             [`&-has-feedback-icon`]: {
               flex: 1,
@@ -432,16 +432,23 @@ export const genOtherStyle: GenerateStyle = token => {
           },
         },
 
-        [`${componentCls}-help,
-        ${componentCls}-extra `]: {
-          minHeight: extraLabelHeight,
+        [`${componentCls}-help-content`]: {
+          lineHeight: `${extraLabelHeight}px`,
+        },
+
+        [`${componentCls}-extra`]: {
           lineHeight: `${extraLabelHeight}px`,
           color: colorTextSecondary,
         },
       },
 
-      [`${componentCls}-help,
-          ${componentCls}-extra`]: {
+      [`${componentCls}-help`]: {
+        clear: 'both',
+        color: 'rgba(0, 0, 0, 0.45)',
+        paddingTop: 0,
+      },
+
+      [`${componentCls}-extra`]: {
         clear: 'both',
         minHeight: extraLabelHeight,
         color: 'rgba(0, 0, 0, 0.45)',

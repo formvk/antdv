@@ -8,12 +8,13 @@ import { isVoidField } from '@formvk/core'
 import { connect, mapProps } from '@formvk/vue'
 import { Popover, Tooltip } from 'antdv-next'
 import { computed, defineComponent, h, provide, ref } from 'vue'
-import type { CSSProperties, PropType, VNodeChild } from 'vue'
+import type { CSSProperties, PropType } from 'vue'
 
 import { useFormItemLayout, useOverflow } from '../../hooks'
 import type { IFormItemProps } from '../../hooks'
 import { cls, pickDataProps, usePrefixCls } from '../../shared'
 import { FormLayoutShallowContext } from '../form-layout'
+import { Help } from './Help'
 import { useStyle } from './style'
 
 export * from './hooks'
@@ -276,17 +277,8 @@ export const BaseItem = defineComponent({
               </div>
               {layout.addonAfter && <div class={cls(`${prefixCls}-addon-after`)}>{layout.addonAfter}</div>}
             </div>
-            {!!layout.feedbackText && layout.feedbackLayout !== 'popover' && layout.feedbackLayout !== 'none' && (
-              <div
-                class={cls({
-                  [`${prefixCls}-${layout.feedbackStatus}-help`]: !!layout.feedbackStatus,
-                  [`${prefixCls}-help`]: true,
-                  [`${prefixCls}-help-enter`]: true,
-                  [`${prefixCls}-help-enter-active`]: true,
-                })}
-              >
-                {layout.feedbackText as VNodeChild}
-              </div>
+            {layout.feedbackLayout !== 'popover' && layout.feedbackLayout !== 'none' && (
+              <Help prefixCls={prefixCls} status={layout.feedbackStatus} text={layout.feedbackText} />
             )}
             {layout.extra && <div class={cls(`${prefixCls}-extra`)}>{layout.extra}</div>}
           </div>

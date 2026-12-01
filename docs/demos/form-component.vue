@@ -5,7 +5,10 @@
       <Form :form="form" component="div" layout="vertical" preview-text-placeholder="暂无数据" :style="panelStyle">
         <SchemaField :schema="schema" />
       </Form>
-      <Checkbox v-model:checked="readPretty">切换阅读态</Checkbox>
+      <label :style="controlStyle">
+        <Switch v-model:checked="readPretty" />
+        切换阅读态
+      </label>
     </div>
   </OptionsProvider>
 </template>
@@ -13,7 +16,7 @@
 <script setup lang="ts">
 import { Form, arrayComponents, fieldComponents, voidComponents } from '@formvk/antdv'
 import { createForm, createSchema, createSchemaOptions, SchemaField } from '@formvk/vue'
-import { Checkbox } from 'antdv-next'
+import { Switch } from 'antdv-next'
 import { ref, watch } from 'vue'
 
 const { OptionsProvider, fragment: f } = createSchemaOptions({
@@ -34,6 +37,7 @@ const form = createForm({
 })
 const readPretty = ref(true)
 const stackStyle = { display: 'grid', gap: '12px' }
+const controlStyle = { display: 'flex', alignItems: 'center', gap: '8px' }
 const panelStyle = {
   padding: '12px',
   border: '1px solid var(--vp-c-border, #d9d9d9)',
