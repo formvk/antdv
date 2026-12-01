@@ -1,15 +1,14 @@
 import { genStyleHook } from '../../shared'
 
 export const useStyle = genStyleHook('PreviewText', token => {
-  const { componentCls, antCls, fontSize, fontWeightStrong } = token
+  const { componentCls, antCls, fontSize, marginXS } = token
 
   return {
     [componentCls]: {
       fontSize,
-      fontWeight: fontWeightStrong,
 
-      [`${antCls}-tag:last-child`]: {
-        marginInlineEnd: 0,
+      [`${antCls}-tag:not(:last-child)`]: {
+        marginInlineEnd: marginXS,
       },
     },
   }

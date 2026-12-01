@@ -134,7 +134,7 @@ export const TextSelect = defineComponent<ITextSelectProps>({
 
     const getSelected = () => {
       const value = takeValue(props)
-      const multiple = props.multiple
+      const multiple = props.multiple || attrs.mode === 'multiple' || attrs.mode === 'tags'
       if (multiple) {
         return isArr(value) ? value : []
       }
@@ -156,13 +156,6 @@ export const TextSelect = defineComponent<ITextSelectProps>({
         return (
           <div class={cls(prefixCls, hashId.value, attrs.class as string)} style={attrs.style as any}>
             {placeholder.value}
-          </div>
-        )
-      }
-      if (selected.length === 1) {
-        return (
-          <div class={cls(prefixCls, hashId.value, attrs.class as string)} style={attrs.style as any}>
-            {getLabel(selected[0])}
           </div>
         )
       }
