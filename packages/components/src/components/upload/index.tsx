@@ -1,13 +1,13 @@
 import { InboxOutlined, UploadOutlined } from '@antdv-next/icons'
 import type { Field } from '@formvk/core'
 import { isArr, toArr } from '@formvk/shared'
-import { connect, mapProps, useField } from '@formvk/vue'
+import { connect, mapModelValue, useField } from '@formvk/vue'
 import { Button, Upload as AntUpload, UploadDragger as AntUploadDragger } from 'antdv-next'
 import type { UploadProps } from 'antdv-next'
 import { defineComponent, watch } from 'vue'
 import type { PropType, VNodeChild } from 'vue'
 
-import { cls, useFieldModel, usePrefixCls } from '../../shared'
+import { cls, usePrefixCls } from '../../shared'
 import { UPLOAD_PLACEHOLDER } from './placeholder'
 import { useStyle } from './style'
 
@@ -100,29 +100,24 @@ const useUploadValidator = (serviceErrorMessage = 'Upload Service Error') => {
   )
 }
 
-const modelProp = { type: null as unknown as PropType<any>, default: undefined }
-
 const UploadWrapper = defineComponent<IUploadProps>({
   name: 'Upload',
   inheritAttrs: false,
   props: {
-    modelValue: modelProp,
     fileList: { type: Array as PropType<any[]>, default: undefined },
     textContent: { type: null as unknown as PropType<VNodeChild>, default: undefined },
     onChange: Function as PropType<(fileList: any[]) => void>,
     serviceErrorMessage: String,
     listType: String,
   },
-  emits: ['update:modelValue', 'update:value'],
-  setup(props, { attrs, slots, emit }) {
+  setup(props, { attrs, slots }) {
     useUploadValidator(props.serviceErrorMessage)
-    const { value, setValue } = useFieldModel(props, attrs, emit)
     return () => {
-      const { onChange: originChange, value: _value, ...rest } = attrs
+      const { onChange: originChange, value: _value, 'onUpdate:fileList': onUpdateFileList, ...rest } = attrs
       const handleChange = (info: any) => {
         const list = normalizeFileList(info?.fileList)
         ;(originChange as any)?.(list)
-        setValue(list)
+        ;(onUpdateFileList as any)?.(list)
       }
       const placeholder =
         props.listType !== 'picture-card' ? (
@@ -131,7 +126,7 @@ const UploadWrapper = defineComponent<IUploadProps>({
       return (
         <AntUpload
           {...(rest as any)}
-          fileList={normalizeFileList(value.value ?? props.fileList)}
+          fileList={normalizeFileList(props.fileList)}
           listType={props.listType as any}
           onChange={handleChange}
         >
@@ -146,33 +141,26 @@ const DraggerWrapper = defineComponent<IDraggerUploadProps>({
   name: 'UploadDragger',
   inheritAttrs: false,
   props: {
-    modelValue: modelProp,
     fileList: { type: Array as PropType<any[]>, default: undefined },
     textContent: { type: null as unknown as PropType<VNodeChild>, default: undefined },
     onChange: Function as PropType<(fileList: any[]) => void>,
     serviceErrorMessage: String,
     listType: String,
   },
-  emits: ['update:modelValue', 'update:value'],
-  setup(props, { attrs, slots, emit }) {
+  setup(props, { attrs, slots }) {
     const prefixCls = usePrefixCls('upload-dragger')
     const hashId = useStyle(prefixCls)
     useUploadValidator(props.serviceErrorMessage)
-    const { value, setValue } = useFieldModel(props, attrs, emit)
     return () => {
-      const { onChange: originChange, value: _value, ...rest } = attrs
+      const { onChange: originChange, value: _value, 'onUpdate:fileList': onUpdateFileList, ...rest } = attrs
       const handleChange = (info: any) => {
         const list = normalizeFileList(info?.fileList)
         ;(originChange as any)?.(list)
-        setValue(list)
+        ;(onUpdateFileList as any)?.(list)
       }
       return (
         <div class={cls(prefixCls, hashId.value)}>
-          <AntUploadDragger
-            {...(rest as any)}
-            fileList={normalizeFileList(value.value ?? props.fileList)}
-            onChange={handleChange}
-          >
+          <AntUploadDragger {...(rest as any)} fileList={normalizeFileList(props.fileList)} onChange={handleChange}>
             {slots.default?.() ?? (
               <>
                 <p class="ant-upload-drag-icon">
@@ -188,16 +176,6 @@ const DraggerWrapper = defineComponent<IDraggerUploadProps>({
   },
 })
 
-export const Upload = connect(
-  UploadWrapper,
-  mapProps({
-    value: 'fileList',
-  })
-)
+export const Upload = connect(UploadWrapper, mapModelValue('fileList'))
 
-export const UploadDragger = connect(
-  DraggerWrapper,
-  mapProps({
-    value: 'fileList',
-  })
-)
+export const UploadDragger = connect(DraggerWrapper, mapModelValue('fileList'))

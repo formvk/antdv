@@ -1,13 +1,12 @@
-import { connect, mapReadPretty } from '@formvk/vue'
+import { connect, mapModelValue, mapReadPretty } from '@formvk/vue'
 import { DatePicker as AntDatePicker, DateRangePicker as AntDateRangePicker } from 'antdv-next'
 import { computed, defineComponent } from 'vue'
 import type { PropType } from 'vue'
 
-import { dayjsable, useFieldModel } from '../../shared'
+import { dayjsable } from '../../shared'
 import { TextDatePicker, TextDateRangePicker } from '../preview-text'
 
 type DatePickerWrapperProps = {
-  modelValue?: any
   /** 选择器类型，默认 date */
   picker?: 'date' | 'week' | 'month' | 'quarter' | 'year'
   /** 展示格式，默认按 picker 推导 */
@@ -30,18 +29,15 @@ const createDatePicker = (range: boolean, name: string) =>
     name,
     inheritAttrs: false,
     props: {
-      modelValue: { type: null as unknown as PropType<any>, default: undefined },
       picker: String as PropType<DatePickerWrapperProps['picker']>,
       format: String,
       showTime: { type: [Boolean, Object] as PropType<DatePickerWrapperProps['showTime']>, default: undefined },
     },
-    emits: ['update:modelValue', 'update:value'],
-    setup(props, { attrs, slots, emit }) {
-      const { value, setValue } = useFieldModel(props, attrs, emit)
+    setup(props, { attrs, slots }) {
       // 表单值可能是字符串（如初始值经过序列化），antdv-next 只接受 dayjs 对象
-      const pickerValue = computed(() => dayjsable(value.value))
+      const pickerValue = computed(() => dayjsable(attrs.value as any))
       return () => {
-        const { valueFormat: _valueFormat, ...rest } = attrs
+        const { value: _value, 'onUpdate:value': onUpdateValue, valueFormat: _valueFormat, ...rest } = attrs
         const picker = props.picker ?? 'date'
         const format = props.format ?? getDefaultFormat(picker, !!props.showTime)
         const Component: any = range ? AntDateRangePicker : AntDatePicker
@@ -52,7 +48,7 @@ const createDatePicker = (range: boolean, name: string) =>
             format={format}
             showTime={props.showTime}
             value={pickerValue.value}
-            onUpdate:value={setValue}
+            onUpdate:value={onUpdateValue as any}
           >
             {slots}
           </Component>
@@ -61,6 +57,14 @@ const createDatePicker = (range: boolean, name: string) =>
     },
   })
 
-export const DatePicker = connect(createDatePicker(false, 'DatePicker'), mapReadPretty(TextDatePicker))
+export const DatePicker = connect(
+  createDatePicker(false, 'DatePicker'),
+  mapModelValue('value'),
+  mapReadPretty(TextDatePicker)
+)
 
-export const DateRangePicker = connect(createDatePicker(true, 'DateRangePicker'), mapReadPretty(TextDateRangePicker))
+export const DateRangePicker = connect(
+  createDatePicker(true, 'DateRangePicker'),
+  mapModelValue('value'),
+  mapReadPretty(TextDateRangePicker)
+)

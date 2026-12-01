@@ -5,7 +5,12 @@
         layout：
         <Segmented v-model:value="layout" :options="layouts" />
       </label>
-      <Form :form="form" :layout="layout">
+      <Form
+        :form="form"
+        :layout="layout"
+        :wrapper-width="layout === 'inline' ? 200 : undefined"
+        :fullness="layout === 'inline'"
+      >
         <SchemaField :schema="schema" />
       </Form>
     </div>

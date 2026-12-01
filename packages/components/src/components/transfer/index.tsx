@@ -1,25 +1,17 @@
 import { isVoidField } from '@formvk/core'
-import { connect, mapProps } from '@formvk/vue'
+import { connect, mapModelValue, mapProps } from '@formvk/vue'
 import { Transfer as AntTransfer } from 'antdv-next'
 import type { TransferProps } from 'antdv-next'
 import { defineComponent } from 'vue'
-import type { PropType } from 'vue'
-
-import { useFieldModel } from '../../shared'
 
 const renderTitle = (item: any) => item.title ?? null
 
-const TransferWrapper = defineComponent<TransferProps & { modelValue?: any }>({
+const TransferWrapper = defineComponent<TransferProps>({
   name: 'Transfer',
   inheritAttrs: false,
-  props: {
-    modelValue: { type: null as unknown as PropType<any>, default: undefined },
-  },
-  emits: ['update:modelValue', 'update:value'],
-  setup(props, { attrs, emit }) {
-    const { value, setValue } = useFieldModel<any[]>(props, attrs, emit)
+  setup(_, { attrs }) {
     return () => {
-      const { dataSource: rawDataSource, ...rest } = attrs
+      const { dataSource: rawDataSource, targetKeys, 'onUpdate:targetKeys': onUpdateTargetKeys, ...rest } = attrs
       const dataSource = (rawDataSource ?? []) as any[]
       const normalized = dataSource.map(item =>
         Object.assign({}, item, {
@@ -32,8 +24,8 @@ const TransferWrapper = defineComponent<TransferProps & { modelValue?: any }>({
           {...rest}
           render={(rest.render as any) || renderTitle}
           dataSource={normalized}
-          targetKeys={Array.isArray(value.value) ? value.value : []}
-          onUpdate:targetKeys={setValue}
+          targetKeys={Array.isArray(targetKeys) ? targetKeys : []}
+          onUpdate:targetKeys={onUpdateTargetKeys as any}
         />
       )
     }
@@ -42,6 +34,7 @@ const TransferWrapper = defineComponent<TransferProps & { modelValue?: any }>({
 
 export const Transfer = connect(
   TransferWrapper,
+  mapModelValue('targetKeys'),
   mapProps((props, field) => {
     if (isVoidField(field) || !field) return props
     // schema 通过 enum 声明数据源时，把 field.dataSource 同步为 dataSource；

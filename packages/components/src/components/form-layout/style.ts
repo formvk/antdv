@@ -3,7 +3,7 @@ import { genStyleHook } from '../../shared'
 const basePrefixOf = (prefixCls: string) => `.${prefixCls.replace(/-layout$/, '')}`
 
 export const useStyle = genStyleHook('FormLayout', token => {
-  const { componentCls } = token
+  const { componentCls, margin } = token
   const formCls = `${basePrefixOf(token.prefixCls)}-form`
   const itemCls = `${basePrefixOf(token.prefixCls)}-item`
 
@@ -18,8 +18,16 @@ export const useStyle = genStyleHook('FormLayout', token => {
         flexDirection: 'row',
         alignItems: 'flex-start',
 
-        [`> ${itemCls}`]: {
-          flex: '0 0 auto',
+        // Form 会在 FormLayout 内先渲染一层 component（默认 form），
+        // 用 display: contents 让它不打断外层 flex，字段才能横向排列
+        [`> *:not(${itemCls})`]: {
+          display: 'contents',
+        },
+
+        [`${itemCls}-layout-inline`]: {
+          flex: 'none',
+          marginInlineEnd: margin,
+          marginBottom: 0,
         },
       },
 

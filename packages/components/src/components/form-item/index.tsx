@@ -45,6 +45,8 @@ const EmptyLayoutProvider = defineComponent({
 const anyProp = { type: null as unknown as PropType<any>, default: undefined }
 const booleanOrUndefined = { type: Boolean, default: undefined }
 
+const toCssLength = (value: number | string) => (typeof value === 'number' ? `${value}px` : value)
+
 export const BaseItem = defineComponent({
   name: 'BaseItem',
   inheritAttrs: false,
@@ -102,8 +104,8 @@ export const BaseItem = defineComponent({
       const style = { ...(merged.value.labelStyle || {}) }
       const layout = merged.value
       if (layout.labelWidth) {
-        style.width = layout.labelWidth === 'auto' ? undefined : (layout.labelWidth as any)
-        style.maxWidth = layout.labelWidth === 'auto' ? undefined : (layout.labelWidth as any)
+        style.width = layout.labelWidth === 'auto' ? undefined : toCssLength(layout.labelWidth)
+        style.maxWidth = layout.labelWidth === 'auto' ? undefined : toCssLength(layout.labelWidth)
       }
       return style
     })
@@ -112,8 +114,8 @@ export const BaseItem = defineComponent({
       const style = { ...(merged.value.wrapperStyle || {}) }
       const layout = merged.value
       if (layout.wrapperWidth) {
-        style.width = layout.wrapperWidth === 'auto' ? undefined : (layout.wrapperWidth as any)
-        style.maxWidth = layout.wrapperWidth === 'auto' ? undefined : (layout.wrapperWidth as any)
+        style.width = layout.wrapperWidth === 'auto' ? undefined : toCssLength(layout.wrapperWidth)
+        style.maxWidth = layout.wrapperWidth === 'auto' ? undefined : toCssLength(layout.wrapperWidth)
       }
       return style
     })

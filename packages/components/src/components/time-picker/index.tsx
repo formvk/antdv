@@ -1,13 +1,11 @@
-import { connect, mapReadPretty } from '@formvk/vue'
+import { connect, mapModelValue, mapReadPretty } from '@formvk/vue'
 import { TimePicker as AntTimePicker, TimeRangePicker as AntTimeRangePicker } from 'antdv-next'
 import { computed, defineComponent } from 'vue'
-import type { PropType } from 'vue'
 
-import { dayjsable, useFieldModel } from '../../shared'
+import { dayjsable } from '../../shared'
 import { TextTimePicker, TextTimeRangePicker } from '../preview-text'
 
 type TimePickerWrapperProps = {
-  modelValue?: any
   /** 展示格式，默认 HH:mm:ss */
   format?: string
   hourStep?: number
@@ -23,19 +21,21 @@ const createTimePicker = (range: boolean, name: string) =>
     name,
     inheritAttrs: false,
     props: {
-      modelValue: { type: null as unknown as PropType<any>, default: undefined },
       format: String,
     },
-    emits: ['update:modelValue', 'update:value'],
-    setup(props, { attrs, slots, emit }) {
-      const { value, setValue } = useFieldModel(props, attrs, emit)
+    setup(props, { attrs, slots }) {
       // 同 DatePicker：兼容字符串形式的初始值
-      const pickerValue = computed(() => dayjsable(value.value))
+      const pickerValue = computed(() => dayjsable(attrs.value as any))
       return () => {
-        const { valueFormat: _valueFormat, ...rest } = attrs
+        const { value: _value, 'onUpdate:value': onUpdateValue, valueFormat: _valueFormat, ...rest } = attrs
         const Component: any = range ? AntTimeRangePicker : AntTimePicker
         return (
-          <Component {...rest} format={props.format ?? 'HH:mm:ss'} value={pickerValue.value} onUpdate:value={setValue}>
+          <Component
+            {...rest}
+            format={props.format ?? 'HH:mm:ss'}
+            value={pickerValue.value}
+            onUpdate:value={onUpdateValue as any}
+          >
             {slots}
           </Component>
         )
@@ -43,6 +43,14 @@ const createTimePicker = (range: boolean, name: string) =>
     },
   })
 
-export const TimePicker = connect(createTimePicker(false, 'TimePicker'), mapReadPretty(TextTimePicker))
+export const TimePicker = connect(
+  createTimePicker(false, 'TimePicker'),
+  mapModelValue('value'),
+  mapReadPretty(TextTimePicker)
+)
 
-export const TimeRangePicker = connect(createTimePicker(true, 'TimeRangePicker'), mapReadPretty(TextTimeRangePicker))
+export const TimeRangePicker = connect(
+  createTimePicker(true, 'TimeRangePicker'),
+  mapModelValue('value'),
+  mapReadPretty(TextTimeRangePicker)
+)

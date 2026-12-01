@@ -1,10 +1,9 @@
-import { connect, mapReadPretty, useField } from '@formvk/vue'
+import { connect, mapModelValue, mapReadPretty, useField } from '@formvk/vue'
 import { InputPassword } from 'antdv-next'
 import type { InputPasswordProps } from 'antdv-next'
 import { computed, defineComponent } from 'vue'
-import type { CSSProperties, PropType } from 'vue'
+import type { CSSProperties } from 'vue'
 
-import { useFieldModel } from '../../shared'
 import { TextInput } from '../preview-text'
 
 export interface IPasswordProps extends InputPasswordProps {
@@ -162,25 +161,17 @@ const PasswordWrapper = defineComponent<IPasswordProps>({
   name: 'Password',
   inheritAttrs: false,
   props: {
-    modelValue: { type: null as unknown as PropType<any>, default: undefined },
     checkStrength: Boolean,
     showPassword: { type: Boolean, default: true },
   },
-  emits: ['update:modelValue', 'update:value'],
-  setup(props, { attrs, emit }) {
+  setup(props, { attrs }) {
     const field = useField()
-    const { value, setValue } = useFieldModel(props, attrs, emit)
-    const score = computed(() => getStrength(String(value.value ?? field.value ?? '')))
+    const score = computed(() => getStrength(String(attrs.value ?? field.value ?? '')))
     return () => {
       const { class: className, ...rest } = attrs
       return (
         <span class={className as string}>
-          <InputPassword
-            {...rest}
-            value={value.value}
-            visibilityToggle={props.showPassword}
-            onUpdate:value={setValue}
-          />
+          <InputPassword {...rest} visibilityToggle={props.showPassword} />
           {props.checkStrength && (
             <div style={{ background: '#e0e0e0', marginBottom: 3, position: 'relative' }}>
               <div style={{ ...blockStyle, left: '20%' }} />
@@ -205,4 +196,4 @@ const PasswordWrapper = defineComponent<IPasswordProps>({
   },
 })
 
-export const Password = connect(PasswordWrapper, mapReadPretty(TextInput))
+export const Password = connect(PasswordWrapper, mapModelValue('value'), mapReadPretty(TextInput))
